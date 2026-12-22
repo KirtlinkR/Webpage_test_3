@@ -1,0 +1,249 @@
+/* ==========================================================
+   Engineering portfolio: shared styles
+   Change the colors in :root to re-theme the whole site.
+   ========================================================== */
+
+:root {
+  --paper: #f2f5f8;
+  --panel: #ffffff;
+  --ink: #14243b;
+  --muted: #4d5f78;
+  --line: #c5d2e2;
+  --accent: #1f5fbf;
+  --accent-ink: #ffffff;
+
+  --font-head: "Bahnschrift", "DIN Alternate", "Segoe UI Semibold", "Helvetica Neue", Arial, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0f1a2b;
+    --panel: #14233a;
+    --ink: #e6edf7;
+    --muted: #9db0c8;
+    --line: #2a3d59;
+    --accent: #6ea8ff;
+    --accent-ink: #0f1a2b;
+  }
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+body {
+  margin: 0;
+  padding: 1.25rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+/* The "drawing sheet": a framed page with a double border */
+.sheet {
+  max-width: 68rem;
+  margin: 0 auto;
+  background: var(--panel);
+  border: 2px solid var(--ink);
+  outline: 1px solid var(--line);
+  outline-offset: -8px;
+  padding: 2.5rem;
+}
+
+a { color: var(--accent); }
+a:focus-visible,
+.card:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-head);
+  line-height: 1.15;
+  margin: 0;
+  letter-spacing: 0.005em;
+}
+
+p { margin: 0 0 1rem; max-width: 62ch; }
+
+/* ---------- Heading block (title, name, summary) ---------- */
+.sheet-head { border-bottom: 2px solid var(--ink); padding-bottom: 1.5rem; margin-bottom: 2rem; }
+
+.sheet-head h1 {
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 700;
+}
+
+.title-row {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 0 1.25rem;
+  align-items: baseline;
+  border-top: 1px solid var(--line);
+  padding: 0.9rem 0;
+  margin-top: 1.25rem;
+}
+
+.title-row + .title-row { margin-top: 0; }
+
+.title-row .field {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.title-row .value { font-size: 1.5rem; font-family: var(--font-head); }
+.title-row .value.plain { font-size: 1.0625rem; font-family: var(--font-body); }
+.title-row .value p { margin: 0; }
+
+/* ---------- Sections ---------- */
+.section { margin-bottom: 2.5rem; }
+
+.section > h2 {
+  font-size: 1.5rem;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+}
+
+.jobs { list-style: none; margin: 0; padding: 0; }
+.jobs li { padding: 0 0 1.1rem 1rem; border-left: 3px solid var(--line); margin-bottom: 0.25rem; }
+.jobs h3 { font-size: 1.1rem; }
+.jobs .when { color: var(--muted); font-size: 0.9rem; margin: 0.15rem 0 0.4rem; }
+.jobs p { margin: 0; }
+
+.skills { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 1rem 0 0; list-style: none; }
+.skills li, .tags li {
+  font-size: 0.85rem;
+  border: 1px solid var(--line);
+  padding: 0.1rem 0.6rem;
+  border-radius: 3px;
+  color: var(--muted);
+}
+
+/* ---------- Project cards ---------- */
+.projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  background: var(--panel);
+  border: 1px solid var(--ink);
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.card:hover { border-color: var(--accent); background: var(--paper); }
+.card:hover h3 { color: var(--accent); }
+
+.thumb {
+  aspect-ratio: 4 / 3;
+  border-bottom: 1px solid var(--ink);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 24px 24px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  overflow: hidden;
+}
+
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.card-body { padding: 1rem 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+.card-body h3 { font-size: 1.25rem; }
+.card-body p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+.card-more { margin-top: auto; padding-top: 0.5rem; color: var(--accent); font-weight: 600; font-size: 0.95rem; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; margin: 0.25rem 0 0; list-style: none; }
+
+/* ---------- Footer ---------- */
+.sheet-foot {
+  border-top: 2px solid var(--ink);
+  padding-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.sheet-foot a { color: var(--ink); }
+
+/* ---------- Project detail pages ---------- */
+.back { display: inline-block; margin-bottom: 1.25rem; font-weight: 600; }
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0;
+  border: 1px solid var(--ink);
+  margin: 1.5rem 0 2.5rem;
+}
+
+.meta div { padding: 0.7rem 1rem; border-right: 1px solid var(--line); }
+.meta div:last-child { border-right: 0; }
+.meta dt { font-size: 0.85rem; color: var(--muted); }
+.meta dd { margin: 0; font-family: var(--font-head); font-size: 1.05rem; }
+
+.article h2 { font-size: 1.5rem; margin: 2.25rem 0 0.75rem; }
+.article h2:first-child { margin-top: 0; }
+.article ul { padding-left: 1.25rem; max-width: 62ch; }
+
+.hero-figure { margin: 0 0 2.5rem; }
+.hero-figure .thumb { aspect-ratio: 16 / 9; border: 1px solid var(--ink); }
+
+figure { margin: 0; }
+figcaption { font-size: 0.9rem; color: var(--muted); padding-top: 0.4rem; }
+
+.gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin: 1rem 0; }
+.gallery .thumb { border: 1px solid var(--ink); }
+
+.specs { border-collapse: collapse; width: 100%; max-width: 40rem; margin: 0.5rem 0 1rem; }
+.specs th, .specs td { text-align: left; padding: 0.5rem 0.75rem; border: 1px solid var(--line); }
+.specs th { background: var(--paper); font-weight: 600; width: 40%; }
+
+.pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 52rem) {
+  body { padding: 0.5rem; }
+  .sheet { padding: 1.5rem 1.25rem; outline-offset: -5px; }
+  .two-col { grid-template-columns: 1fr; gap: 2rem; }
+  .projects { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: 1fr; }
+  .title-row { grid-template-columns: 1fr; gap: 0.1rem; }
+  .meta div { border-right: 0; border-bottom: 1px solid var(--line); }
+  .meta div:last-child { border-bottom: 0; }
+}
+
+@media (min-width: 52.01rem) and (max-width: 66rem) {
+  .projects { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Printing: drop the frame colors, keep it clean */
+@media print {
+  body { padding: 0; background: #fff; }
+  .sheet { border: 0; outline: 0; }
+}
